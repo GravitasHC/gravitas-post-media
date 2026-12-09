@@ -1,0 +1,39 @@
+# Sends a Teams card for each new post notice the daily agent pushes to notify/.
+# The webhook URL is the repo secret TEAMS_WEBHOOK_URL. It never appears in a file or a log.
+name: Notify Teams of a new LinkedIn post
+on:
+  push:
+    branches: [main]
+    paths: ['notify/**']
+permissions:
+  contents: read
+concurrency: notify-teams
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post one card per new notice
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TEAMS_WEBHOOK_URL" ]; then echo "TEAMS_WEBHOOK_URL secret is not set"; exit 1; fi
+          git clone -q "https://github.com/$REPO.git" repo
+          cd repo
+          git checkout -q "$AFTER"
+          if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- notify/ | grep '\.json$' || true)
+          else
+            files=$(git show --name-only --diff-filter=A --pretty=format: "$AFTER" -- notify/ | grep '\.json$' || true)
+          fi
+          if [ -z "$files" ]; then echo "No new notices."; exit 0; fi
+          for f in $files; do
+            jq -f .github/notify-card.jq "$f" > /tmp/card.json
+            curl -fsS --max-time 30 -X POST "$TEAMS_WEBHOOK_URL" \
+              -H "Content-Type: application/json" --data @/tmp/card.json > /dev/null
+            echo "Sent: $f"
+          done

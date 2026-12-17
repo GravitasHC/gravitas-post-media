@@ -1,0 +1,10 @@
+{
+  "date": "12/17/2026",
+  "where": "page",
+  "slot": "payer and policy news",
+  "topic": "CMS's WISeR six-month report: 73% of claims that skipped the prior auth request were denied in pre-payment review, against 16% of requests not affirmed; flag WISeR services before the visit (stat card)",
+  "status": "unconfirmed",
+  "error": "Zapier returned \"Could not find entity\"; not retried, check the page before reposting",
+  "url": "",
+  "image": "https://raw.githubusercontent.com/GravitasHC/gravitas-post-media/main/page/2026/12-17-wiser-prepay-73.png"
+}

@@ -1,0 +1,10 @@
+{
+  "date": "12/21/2026",
+  "where": "page",
+  "slot": "payer and policy news",
+  "topic": "From 01/01/2027 Medicare pays G2211 as modifier B1 (+16% of the E/M visit) or B2 (+32%, Shared Savings ACO or LEAD); what to automate: a claim rule per Medicare client and a remit check",
+  "status": "unconfirmed",
+  "error": "Zapier returned \"Could not find entity\" (not retried; LinkedIn has published despite this error before, so check the page)",
+  "url": "",
+  "image": "https://raw.githubusercontent.com/GravitasHC/gravitas-post-media/main/page/2026/12-21-b1-b2-replace-g2211.png"
+}

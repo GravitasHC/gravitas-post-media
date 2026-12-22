@@ -1,0 +1,9 @@
+{
+  "date": "12/22/2026",
+  "where": "personal",
+  "slot": "what I learned",
+  "topic": "The right code with the wrong units is still a wrong claim: check units against the code's unit definition, the documented time or dose and the payer's daily limit before the claim goes out (G18)",
+  "status": "live",
+  "url": "https://www.linkedin.com/feed/update/urn:li:share:7541142128161079296/",
+  "image": "https://raw.githubusercontent.com/GravitasHC/gravitas-post-media/main/personal/2026/12-22-units-before-the-claim.gif"
+}
